@@ -1,7 +1,8 @@
 # Raytracer
 
 A pinhole raytracer in C++17, built for the Glassworks raytracer module.
-Renders a sphere on a ground plane, shaded with Lambert's law, to a PNG.
+Renders a sphere, a triangle, and a ground plane, shaded with Lambert's
+law, to a JPEG.
 
 ## Requirements
 
@@ -14,7 +15,7 @@ Renders a sphere on a ground plane, shaded with Lambert's law, to a PNG.
 ```sh
 make build   # configure + compile
 make test    # run the Catch2 unit test suite
-make run     # render output.png in the project root
+make run     # render output.jpg in the project root
 ```
 
 Equivalent without `make`:
@@ -38,5 +39,6 @@ docs/domain-model.md domain entities and relationships
 
 ## Domain model
 
-Vector -> Ray -> Shape (Sphere, Plane) -> Hit -> Material -> Scene -> Image -> PNG.
-See `docs/domain-model.md` for details.
+Vector -> Ray -> Shape (Sphere, Plane, Triangle) -> Hit -> Material -> Scene -> Image -> PNG/JPEG.
+See `docs/domain-model.md` for details, and `docs/m2-change-inventory.md`
+for what changed (and why) since the `m1` tag.

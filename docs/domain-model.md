@@ -6,8 +6,8 @@ we shoot one ray per pixel from the camera's eye and ask what it hits.
 ## Entities
 
 - **Vector** `(x, y, z)` — the only math primitive. Supports addition,
-  subtraction, scalar multiplication, dot product, length,
-  normalization. Points, directions, normals, and colours in this
+  subtraction, scalar multiplication, dot product, cross product,
+  length, normalization. Points, directions, normals, and colours in this
   codebase are *not* all `Vector` — only geometric quantities are;
   `Colour` is its own type (see below) to keep "a point in space" and
   "a colour" from being accidentally interchangeable.
@@ -23,6 +23,9 @@ we shoot one ray per pixel from the camera's eye and ask what it hits.
     the quadratic `|O + tD - C|^2 = r^2`.
   - **Plane** — `point`, `normal`, `material`. Intersection solves
     `t = (point - O)·n / (D·n)`, rejecting rays parallel to the plane.
+  - **Triangle** — `v0`, `v1`, `v2`, `material`. Intersection via the
+    Möller–Trumbore algorithm; normal is
+    `(v1-v0) x (v2-v0)`, normalized.
 - **Hit** — the result of a successful intersection: `t` (distance
   along the ray), `point`, surface `normal`, and the `material` of
   whatever was hit.
@@ -35,8 +38,8 @@ we shoot one ray per pixel from the camera's eye and ask what it hits.
   intersection across all shapes, or nothing.
 - **Image** — a `width` × `height` grid of `Colour`.
 - **ImageWriter** (interface, Strategy pattern) — `save(Image, path)`.
-  **PngImageWriter** is the only implementation so far (adapts
-  lodepng, see ADR 0001).
+  **PngImageWriter** adapts lodepng (ADR 0001). **JpegImageWriter**
+  adapts stb_image_write (ADR 0004); `main` uses this one.
 
 ## Pipeline
 
@@ -53,7 +56,7 @@ trace(Ray, Scene) -> Colour            (Lambert shading, or background)
 render(Scene, Camera, w, h) -> Image
            |
            v
-PngImageWriter.save(Image, "output.png")
+JpegImageWriter.save(Image, "output.jpg")
 ```
 
 ## Shading
