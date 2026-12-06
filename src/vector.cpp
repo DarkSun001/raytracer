@@ -32,6 +32,13 @@ double Vector::dot(const Vector& other) const {
     return x_ * other.x_ + y_ * other.y_ + z_ * other.z_;
 }
 
+Vector Vector::cross(const Vector& other) const {
+    return Vector(
+        y_ * other.z_ - z_ * other.y_,
+        z_ * other.x_ - x_ * other.z_,
+        x_ * other.y_ - y_ * other.x_);
+}
+
 double Vector::length() const {
     return std::sqrt(dot(*this));
 }

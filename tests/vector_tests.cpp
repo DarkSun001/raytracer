@@ -41,6 +41,24 @@ TEST_CASE("Dot product is negative for opposite vectors", "[vector]") {
     REQUIRE(a.dot(b) < 0.0);
 }
 
+TEST_CASE("Cross product of the x and y axes gives the z axis", "[vector]") {
+    const Vector x(1.0, 0.0, 0.0);
+    const Vector y(0.0, 1.0, 0.0);
+    REQUIRE(x.cross(y) == Vector(0.0, 0.0, 1.0));
+}
+
+TEST_CASE("Cross product is anti-commutative", "[vector]") {
+    const Vector a(1.0, 2.0, 3.0);
+    const Vector b(4.0, 5.0, 6.0);
+    REQUIRE(a.cross(b) == -(b.cross(a)));
+}
+
+TEST_CASE("Cross product of parallel vectors is zero", "[vector]") {
+    const Vector a(2.0, 0.0, 0.0);
+    const Vector b(5.0, 0.0, 0.0);
+    REQUIRE(a.cross(b) == Vector(0.0, 0.0, 0.0));
+}
+
 TEST_CASE("Length computes the Euclidean norm", "[vector]") {
     const Vector v(3.0, 4.0, 0.0);
     REQUIRE(v.length() == Approx(5.0));
